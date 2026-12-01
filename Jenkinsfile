@@ -59,11 +59,11 @@ pipeline {
                             git remote set-url origin https://\${GH_USER}:\${GH_TOKEN}@github.com/Ashinkp/foodista-repo.git
                             git pull --rebase origin ${MANIFEST_BRANCH}
                             
-                            sed -i "s|IMAGE_PLACEHOLDER|ashin2002/my_fastapi_app:${BUILD_NUMBER}|g" k8s/Deployment.yaml
+                            sed -i "s|IMAGE_PLACEHOLDER|ashin2002/foodista-repo:${BUILD_NUMBER}|g" k8s/deployment.yaml
                             
                             git config user.name "Ashinkp"
                             git config user.email "ashinkp33@gmail.com"
-                            git commit -am "chore(manifest): update fast-api-chatbot image tag to ${env.BUILD_NUMBER} [skip ci]"
+                            git commit -am "chore(manifest): update foodista-repo image tag to ${env.BUILD_NUMBER} [skip ci]"
                             git push origin ${MANIFEST_BRANCH}
                         """
                     }
