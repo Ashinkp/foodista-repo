@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: foodista
-          image: IMAGE_PLACEHOLDER
+          image: ashin2002/foodista-repo:1
           imagePullPolicy: Always
           ports:
             - containerPort: 80
