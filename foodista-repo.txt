@@ -1,0 +1,644 @@
+Started by user Ashin K P
+Obtained Jenkinsfile from git https://github.com/Ashinkp/foodista-repo
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/lib/jenkins/workspace/foodista-repo
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+using credential github-cred
+Cloning the remote Git repository
+Cloning repository https://github.com/Ashinkp/foodista-repo
+ > git init /var/lib/jenkins/workspace/foodista-repo # timeout=10
+Fetching upstream changes from https://github.com/Ashinkp/foodista-repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.53.0'
+using GIT_ASKPASS to set credentials this is the github credential
+ > git fetch --tags --force --progress -- https://github.com/Ashinkp/foodista-repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url https://github.com/Ashinkp/foodista-repo # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 2e7905f474c5f73005c799e93c69c8014afb9017 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 2e7905f474c5f73005c799e93c69c8014afb9017 # timeout=10
+Commit message: "initial commit"
+First time build. Skipping changelog.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout Source Code)
+[Pipeline] checkout
+The recommended git tool is: git
+using credential github-cred
+ > git rev-parse --resolve-git-dir /var/lib/jenkins/workspace/foodista-repo/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/Ashinkp/foodista-repo # timeout=10
+Fetching upstream changes from https://github.com/Ashinkp/foodista-repo
+ > git --version # timeout=10
+ > git --version # 'git version 2.53.0'
+using GIT_ASKPASS to set credentials this is the github credential
+ > git fetch --tags --force --progress -- https://github.com/Ashinkp/foodista-repo +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 2e7905f474c5f73005c799e93c69c8014afb9017 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 2e7905f474c5f73005c799e93c69c8014afb9017 # timeout=10
+Commit message: "initial commit"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] tool
+[Pipeline] withSonarQubeEnv
+Injecting SonarQube environment variables using the configuration: sonarqube-env
+[Pipeline] {
+[Pipeline] sh
++ /var/lib/jenkins/tools/hudson.plugins.sonar.SonarRunnerInstallation/sonarqube-scanner/bin/sonar-scanner -Dsonar.projectKey=my_foodista-key -Dsonar.projectName=my_foodista-project -Dsonar.sources=. -Dsonar.exclusions=*/venv/,/.venv/,/_pycache_/,/.pytest_cache/,/static/*
+23:11:25.573 INFO  Scanner configuration file: /var/lib/jenkins/tools/hudson.plugins.sonar.SonarRunnerInstallation/sonarqube-scanner/conf/sonar-scanner.properties
+23:11:25.581 INFO  Project root configuration file: NONE
+23:11:25.628 INFO  SonarScanner CLI 8.5.0.16571
+23:11:25.648 INFO  Linux 7.0.0-1017-aws amd64
+23:11:27.428 INFO  Communicating with SonarQube Server 9.9.8.100196
+23:11:28.629 INFO  Load global settings
+23:11:28.784 INFO  Load global settings (done) | time=157ms
+23:11:28.787 INFO  Server id: 243B8A4D-AaHuN_9faawbTAK-cS7J
+23:11:28.796 INFO  User cache: /var/lib/jenkins/.sonar/cache
+23:11:28.805 INFO  Load/download plugins
+23:11:28.806 INFO  Load plugins index
+23:11:28.875 INFO  Load plugins index (done) | time=69ms
+23:11:29.088 INFO  Load/download plugins (done) | time=283ms
+23:11:30.171 INFO  Process project properties
+23:11:30.186 INFO  Process project properties (done) | time=15ms
+23:11:30.195 INFO  Execute project builders
+23:11:30.199 INFO  Execute project builders (done) | time=4ms
+23:11:30.206 INFO  Project key: my_foodista-key
+23:11:30.207 INFO  Base dir: /var/lib/jenkins/workspace/foodista-repo
+23:11:30.207 INFO  Working dir: /var/lib/jenkins/workspace/foodista-repo/.scannerwork
+23:11:30.233 INFO  Load project settings for component key: 'my_foodista-key'
+23:11:30.534 INFO  Auto-configuring with CI 'Jenkins'
+23:11:30.544 INFO  Load quality profiles
+23:11:30.648 INFO  Load quality profiles (done) | time=103ms
+23:11:30.681 INFO  Load active rules
+23:11:32.781 INFO  Load active rules (done) | time=2100ms
+23:11:32.789 INFO  Load analysis cache
+23:11:32.799 INFO  Load analysis cache (404) | time=10ms
+23:11:32.934 INFO  Load project repositories
+23:11:32.944 INFO  Load project repositories (done) | time=10ms
+23:11:33.074 INFO  Indexing files...
+23:11:33.075 INFO  Project configuration:
+23:11:33.076 INFO    Excluded sources: */venv/, /.venv/, /_pycache_/, /.pytest_cache/, /static/*
+23:11:34.019 INFO  Some of the project files were automatically excluded because they looked like generated code. Enable debug logging to see which files were excluded. You can disable bundle detection by setting sonar.javascript.detectBundles=false
+23:11:34.209 WARN  Invalid character encountered in file /var/lib/jenkins/workspace/foodista-repo/js/plugin.js at line 473 for encoding UTF-8. Please fix file content or configure the encoding to be used using property 'sonar.sourceEncoding'.
+23:11:34.420 INFO  48 files indexed
+23:11:34.421 INFO  0 files ignored because of inclusion/exclusion patterns
+23:11:34.421 INFO  0 files ignored because of scm ignore settings
+23:11:34.423 INFO  Quality profile for css: Sonar way
+23:11:34.423 INFO  Quality profile for js: Sonar way
+23:11:34.423 INFO  Quality profile for web: Sonar way
+23:11:34.423 INFO  Quality profile for yaml: Sonar way
+23:11:34.423 INFO  ------------- Run sensors on module my_foodista-project
+23:11:34.738 INFO  Load metrics repository
+23:11:34.789 INFO  Load metrics repository (done) | time=51ms
+23:11:38.025 INFO  Sensor JaCoCo XML Report Importer [jacoco]
+23:11:38.027 INFO  'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+23:11:38.028 INFO  No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+23:11:38.028 INFO  Sensor JaCoCo XML Report Importer [jacoco] (done) | time=4ms
+23:11:38.028 INFO  Sensor IaC CloudFormation Sensor [iac]
+23:11:38.041 INFO  0 source files to be analyzed
+23:11:38.054 INFO  0/0 source files have been analyzed
+23:11:38.055 INFO  Sensor IaC CloudFormation Sensor [iac] (done) | time=27ms
+23:11:38.055 INFO  Sensor IaC Kubernetes Sensor [iac]
+23:11:38.060 INFO  2 source files to be analyzed
+23:11:38.257 INFO  2/2 source files have been analyzed
+23:11:38.259 INFO  Sensor IaC Kubernetes Sensor [iac] (done) | time=204ms
+23:11:38.260 INFO  Sensor JavaScript analysis [javascript]
+23:11:40.789 ERROR Error when running: 'node -v'. Is Node.js available during analysis?
+org.sonarsource.nodejs.NodeCommandException: Error when running: 'node -v'. Is Node.js available during analysis?
+	at org.sonarsource.nodejs.NodeCommand.start(NodeCommand.java:79)
+	at org.sonarsource.nodejs.NodeCommandBuilderImpl.getVersion(NodeCommandBuilderImpl.java:203)
+	at org.sonarsource.nodejs.NodeCommandBuilderImpl.checkNodeCompatibility(NodeCommandBuilderImpl.java:169)
+	at org.sonarsource.nodejs.NodeCommandBuilderImpl.build(NodeCommandBuilderImpl.java:143)
+	at org.sonar.plugins.javascript.eslint.EslintBridgeServerImpl.initNodeCommand(EslintBridgeServerImpl.java:201)
+	at org.sonar.plugins.javascript.eslint.EslintBridgeServerImpl.startServer(EslintBridgeServerImpl.java:142)
+	at org.sonar.plugins.javascript.eslint.EslintBridgeServerImpl.startServerLazily(EslintBridgeServerImpl.java:233)
+	at org.sonar.plugins.javascript.eslint.AbstractEslintSensor.execute(AbstractEslintSensor.java:68)
+	at org.sonar.scanner.sensor.AbstractSensorWrapper.analyse(AbstractSensorWrapper.java:64)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.execute(ModuleSensorsExecutor.java:88)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.lambda$execute$1(ModuleSensorsExecutor.java:61)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.withModuleStrategy(ModuleSensorsExecutor.java:79)
+	at org.sonar.scanner.sensor.ModuleSensorsExecutor.execute(ModuleSensorsExecutor.java:61)
+	at org.sonar.scanner.scan.SpringModuleScanContainer.doAfterStart(SpringModuleScanContainer.java:82)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:188)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:167)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.scan(SpringProjectScanContainer.java:403)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.scanRecursively(SpringProjectScanContainer.java:399)
+	at org.sonar.scanner.scan.SpringProjectScanContainer.doAfterStart(SpringProjectScanContainer.java:368)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:188)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:167)
+	at org.sonar.scanner.bootstrap.SpringGlobalContainer.doAfterStart(SpringGlobalContainer.java:137)
+	at org.sonar.core.platform.SpringComponentContainer.startComponents(SpringComponentContainer.java:188)
+	at org.sonar.core.platform.SpringComponentContainer.execute(SpringComponentContainer.java:167)
+	at org.sonar.batch.bootstrapper.Batch.doExecute(Batch.java:72)
+	at org.sonar.batch.bootstrapper.Batch.execute(Batch.java:66)
+	at org.sonarsource.scanner.lib.internal.batch.BatchIsolatedLauncher.execute(BatchIsolatedLauncher.java:41)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.sonarsource.scanner.lib.internal.facade.inprocess.IsolatedLauncherProxy.invoke(IsolatedLauncherProxy.java:62)
+	at jdk.proxy3/jdk.proxy3.$Proxy2.execute(Unknown Source)
+	at org.sonarsource.scanner.lib.internal.facade.inprocess.InProcessScannerEngineFacade.doAnalyze(InProcessScannerEngineFacade.java:38)
+	at org.sonarsource.scanner.lib.internal.facade.AbstractScannerEngineFacade.analyze(AbstractScannerEngineFacade.java:65)
+	at org.sonarsource.scanner.cli.Main.analyze(Main.java:79)
+	at org.sonarsource.scanner.cli.Main.main(Main.java:64)
+Caused by: java.io.IOException: Cannot run program "node": Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1170)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1089)
+	at org.sonarsource.nodejs.ProcessWrapperImpl.startProcess(ProcessWrapperImpl.java:39)
+	at org.sonarsource.nodejs.NodeCommand.start(NodeCommand.java:77)
+	... 34 common frames omitted
+Caused by: java.io.IOException: Exec failed, error: 2 (No such file or directory) 
+	at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:295)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:225)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1126)
+	... 37 common frames omitted
+
+23:11:40.790 INFO  Hit the cache for 0 out of 0
+23:11:40.791 INFO  Miss the cache for 0 out of 0
+23:11:40.791 INFO  Sensor JavaScript analysis [javascript] (done) | time=2531ms
+23:11:40.791 INFO  Sensor TypeScript analysis [javascript]
+23:11:40.792 INFO  No input files found for analysis
+23:11:40.793 INFO  Hit the cache for 0 out of 0
+23:11:40.793 INFO  Miss the cache for 0 out of 0
+23:11:40.793 INFO  Sensor TypeScript analysis [javascript] (done) | time=2ms
+23:11:40.793 INFO  Sensor JavaScript inside YAML analysis [javascript]
+23:11:40.796 INFO  No input files found for analysis
+23:11:40.796 INFO  Hit the cache for 0 out of 0
+23:11:40.796 INFO  Miss the cache for 0 out of 0
+23:11:40.796 INFO  Sensor JavaScript inside YAML analysis [javascript] (done) | time=3ms
+23:11:40.796 INFO  Sensor CSS Rules [javascript]
+23:11:40.798 INFO  Hit the cache for 0 out of 0
+23:11:40.798 INFO  Miss the cache for 0 out of 0
+23:11:40.798 INFO  Sensor CSS Rules [javascript] (done) | time=2ms
+23:11:40.798 INFO  Sensor CSS Metrics [javascript]
+23:11:41.626 INFO  Sensor CSS Metrics [javascript] (done) | time=827ms
+23:11:41.626 INFO  Sensor C# Project Type Information [csharp]
+23:11:41.629 INFO  Sensor C# Project Type Information [csharp] (done) | time=2ms
+23:11:41.629 INFO  Sensor C# Analysis Log [csharp]
+23:11:41.662 INFO  Sensor C# Analysis Log [csharp] (done) | time=33ms
+23:11:41.662 INFO  Sensor C# Properties [csharp]
+23:11:41.662 INFO  Sensor C# Properties [csharp] (done) | time=0ms
+23:11:41.663 INFO  Sensor HTML [web]
+23:11:42.205 INFO  Sensor HTML [web] (done) | time=541ms
+23:11:42.206 INFO  Sensor TextAndSecretsSensor [text]
+23:11:42.239 INFO  21 source files to be analyzed
+23:11:42.664 INFO  21/21 source files have been analyzed
+23:11:42.665 INFO  Sensor TextAndSecretsSensor [text] (done) | time=460ms
+23:11:42.665 INFO  Sensor VB.NET Project Type Information [vbnet]
+23:11:42.666 INFO  Sensor VB.NET Project Type Information [vbnet] (done) | time=1ms
+23:11:42.666 INFO  Sensor VB.NET Analysis Log [vbnet]
+23:11:42.700 INFO  Sensor VB.NET Analysis Log [vbnet] (done) | time=34ms
+23:11:42.700 INFO  Sensor VB.NET Properties [vbnet]
+23:11:42.700 INFO  Sensor VB.NET Properties [vbnet] (done) | time=0ms
+23:11:42.700 INFO  Sensor IaC Docker Sensor [iac]
+23:11:42.703 INFO  1 source file to be analyzed
+23:11:42.811 INFO  1/1 source file has been analyzed
+23:11:42.811 INFO  Sensor IaC Docker Sensor [iac] (done) | time=111ms
+23:11:42.818 INFO  ------------- Run sensors on project
+23:11:42.930 INFO  Sensor Analysis Warnings import [csharp]
+23:11:42.931 INFO  Sensor Analysis Warnings import [csharp] (done) | time=1ms
+23:11:42.931 INFO  Sensor Zero Coverage Sensor
+23:11:42.933 INFO  Sensor Zero Coverage Sensor (done) | time=2ms
+23:11:42.939 INFO  SCM Publisher SCM provider for this project is: git
+23:11:42.940 INFO  SCM Publisher 22 source files to be analyzed
+23:11:44.680 INFO  SCM Publisher 22/22 source files have been analyzed (done) | time=1740ms
+23:11:44.695 INFO  CPD Executor Calculating CPD for 5 files
+23:11:44.758 INFO  CPD Executor CPD calculation finished (done) | time=63ms
+23:11:44.938 INFO  Analysis report generated in 170ms, dir size=1.1 MB
+23:11:45.023 INFO  Analysis report compressed in 85ms, zip size=257.1 kB
+23:11:45.257 INFO  Analysis report uploaded in 233ms
+23:11:45.258 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://13.201.85.13:9000/dashboard?id=my_foodista-key
+23:11:45.258 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+23:11:45.258 INFO  More about the report processing at http://13.201.85.13:9000/api/ce/task?id=AaIz4OBLaawbTAK-cc1c
+23:11:45.816 INFO  Analysis total time: 16.556 s
+23:11:45.818 INFO  EXECUTION SUCCESS
+23:11:45.819 INFO  Total time: 20.316s
+[Pipeline] }
+[Pipeline] // withSonarQubeEnv
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build & Push Docker Image)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $DOCKER_PASS
+[Pipeline] {
+[Pipeline] sh
++ docker login -u ashin2002 --password-stdin
++ echo ****
+Login Succeeded
++ docker build -t ashin2002/foodista-repo:1 -t ashin2002/foodista-repo:latest -f Dockerfile .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  23.63MB
+Step 1/7 : FROM nginx:stable-alpine AS base
+ ---> caf4e1e032a2
+Step 2/7 : LABEL maintainer="your-team@example.com"
+ ---> Using cache
+ ---> 6faab1146d4e
+Step 3/7 : LABEL description="Maker static website served via Nginx"
+ ---> Using cache
+ ---> 1ec87f9901c4
+Step 4/7 : RUN rm -rf /usr/share/nginx/html/*
+ ---> Using cache
+ ---> 96a5a3f692ba
+Step 5/7 : COPY . /usr/share/nginx/html/
+ ---> cd9629676e69
+Step 6/7 : EXPOSE 80
+ ---> Running in 75f4fc0e3f98
+ ---> Removed intermediate container 75f4fc0e3f98
+ ---> f8d439538b90
+Step 7/7 : CMD ["nginx", "-g", "daemon off;"]
+ ---> Running in c4f198d58d11
+ ---> Removed intermediate container c4f198d58d11
+ ---> 1bfd415f817b
+Successfully built 1bfd415f817b
+Successfully tagged ashin2002/foodista-repo:1
+Successfully tagged ashin2002/foodista-repo:latest
++ docker push ashin2002/foodista-repo:1
+The push refers to repository [docker.io/ashin2002/foodista-repo]
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Waiting
+61e5576dbd35: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+881fc932939e: Mounted from ashin2002/requirements.txt
+1197128e240d: Waiting
+c188e096e949: Waiting
+4f56c5508527: Mounted from ashin2002/requirements.txt
+61e5576dbd35: Waiting
+893b1907c4dc: Mounted from ashin2002/requirements.txt
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+be1bf3266f36: Waiting
+2631dab31190: Mounted from ashin2002/requirements.txt
+cc0947b1a774: Waiting
+be1bf3266f36: Mounted from ashin2002/requirements.txt
+1197128e240d: Mounted from ashin2002/requirements.txt
+c188e096e949: Mounted from ashin2002/requirements.txt
+61e5576dbd35: Mounted from ashin2002/requirements.txt
+cc0947b1a774: Waiting
+cc0947b1a774: Mounted from ashin2002/requirements.txt
+4d87062719b9: Pushed
+1: digest: sha256:1bfd415f817b09ea5a65adaa050b2a497962fd7eaf4073d1ce77660c70404bf9 size: 2480
++ docker push ashin2002/foodista-repo:latest
+The push refers to repository [docker.io/ashin2002/foodista-repo]
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Waiting
+881fc932939e: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+4f56c5508527: Layer already exists
+881fc932939e: Layer already exists
+1197128e240d: Waiting
+be1bf3266f36: Waiting
+4d87062719b9: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+4d87062719b9: Layer already exists
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+2631dab31190: Layer already exists
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+1197128e240d: Waiting
+c188e096e949: Waiting
+893b1907c4dc: Waiting
+cc0947b1a774: Waiting
+61e5576dbd35: Waiting
+be1bf3266f36: Waiting
+cc0947b1a774: Layer already exists
+61e5576dbd35: Layer already exists
+be1bf3266f36: Layer already exists
+1197128e240d: Layer already exists
+c188e096e949: Layer already exists
+893b1907c4dc: Layer already exists
+latest: digest: sha256:1bfd415f817b09ea5a65adaa050b2a497962fd7eaf4073d1ce77660c70404bf9 size: 2480
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Update Manifest Repo)
+[Pipeline] dir
+Running in /var/lib/jenkins/workspace/foodista-repo/manifest-workspace
+[Pipeline] {
+[Pipeline] sh
++ git clone https://github.com/Ashinkp/foodista-repo.git .
+Cloning into '.'...
+[Pipeline] withCredentials
+Masking supported pattern matches of $GH_TOKEN
+[Pipeline] {
+[Pipeline] sh
++ git remote set-url origin https://Ashinkp:****@github.com/Ashinkp/foodista-repo.git
++ git pull --rebase origin main
+From https://github.com/Ashinkp/foodista-repo
+ * branch            main       -> FETCH_HEAD
+Already up to date.
++ sed -i s|IMAGE_PLACEHOLDER|ashin2002/foodista-repo:1|g k8s/deployment.yaml
++ git config user.name Ashinkp
++ git config user.email ashinkp33@gmail.com
++ git commit -am chore(manifest): update foodista-repo image tag to 1 [skip ci]
+[main 5b352f2] chore(manifest): update foodista-repo image tag to 1 [skip ci]
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ git push origin main
+To https://github.com/Ashinkp/foodista-repo.git
+   2e7905f..5b352f2  main -> main
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+Pipeline executed successfully! fast-api-chatbot image built, pushed, and manifest repo updated.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
